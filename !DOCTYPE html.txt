@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>kane studio. | Official Store</title>
+    <style>
+        /* Reset and Base Styles */
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            font-family: 'Helvetica Neue', -apple-system, BlinkMacSystemFont, Arial, sans-serif; 
+        }
+        body { 
+            background-color: #ffffff; 
+            color: #111111; 
+            overflow-x: hidden;
+        }
+
+        /* Banner Notification */
+        .top-banner {
+            background-color: #000000;
+            color: #ffffff;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-align: center;
+            padding: 8px 0;
+            font-weight: 600;
+        }
+        
+        /* Gen Z Minimalist Header */
+        header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 20px 5%; 
+            background: #ffffff; 
+            border-bottom: 1px solid #f2f2f2; 
+            position: sticky; 
+            top: 0; 
+            z-index: 100;
+        }
+        .logo { 
+            font-size: 26px; 
+            font-weight: 900; 
+            letter-spacing: -1.5px; 
+            text-transform: lowercase; 
+            cursor: pointer;
+        }
+        .nav-links { 
+            display: flex; 
+            list-style: none; 
+            gap: 40px; 
+        }
+        .nav-links a { 
+            text-decoration: none; 
+            color: #111111; 
+            font-size: 13px; 
+            font-weight: 500; 
+            letter-spacing: 0.5px;
+            text-transform: lowercase;
+            transition: opacity 0.2s;
+        }
+        .nav-links a:hover { 
+            opacity: 0.6;
+        }
+        .header-icons { 
+            display: flex; 
+            gap: 20px;
+            align-items: center;
+        }
+        .cart-icon { 
+            font-size: 14px; 
+            font-weight: 600;
+            background: #111111;
+            color: #ffffff;
+            padding: 6px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            text-transform: lowercase;
+        }
+
+        /* Hero Section */
+        .hero { 
+            height: 75vh; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center; 
+            text-align: center; 
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://unsplash.com') center/cover no-repeat; 
+            color: #ffffff; 
+            padding: 0 20px; 
+        }
+        .hero h1 { 
+            font-size: 64px; 
+            font-weight: 900; 
+            margin-bottom: 15px; 
+            letter-spacing: -3px; 
+            text-transform: uppercase;
+        }
+        .hero p { 
+            font-size: 16px; 
+            margin-bottom: 30px; 
+            letter-spacing: 1px;
+            font-weight: 400;
+            opacity: 0.9; 
+        }
+        .hero button { 
+            background: #ffffff; 
+            color: #000000; 
+            border: none; 
+            padding: 14px 35px; 
+            font-weight: 600; 
+            font-size: 14px;
+            cursor: pointer; 
+            border-radius: 30px; 
+            text-transform: lowercase;
+            transition: all 0.3s ease; 
+        }
+        .hero button:hover { 
+            background: #000000; 
+            color: #ffffff; 
+        }
+
+        /* Products Grid Section */
+        .products-section { 
+            padding: 80px 5%; 
+        }
+        .section-title { 
+            font-size: 24px; 
+            font-weight: 800; 
+            margin-bottom: 40px; 
+            letter-spacing: -1px; 
+            text-transform: lowercase;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section-title::after {
+            content: '';
+            flex-grow: 1;
+            height: 1px;
+            background: #ececec;
+        }
+        
+        .grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+            gap: 40px 30px; 
+        }
+        .card { 
+            background: #ffffff; 
+            position: relative;
+            cursor: pointer;
+        }
+        
+        /* Placeholder Image Stylings */
+        .product-img-box { 
+            width: 100%; 
+            height: 400px; 
+            background: #f7f7f7; 
+            border-radius: 12px;
+            display: flex; 
+            flex-direction: column;
+            align-items: center; 
+            justify-content: center; 
+            color: #999999; 
+            font-size: 13px; 
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .card:hover .product-img-box { 
+            transform: scale(1.02); 
+        }
+        .tag {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: #000000;
+            color: #ffffff;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Product Details */
+        .product-info { 
+            padding: 15px 5px 0 5px; 
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+        .product-title { 
+            font-weight: 600; 
+            font-size: 15px; 
+            color: #111111;
+            text-transform: lowercase;
+            margin-bottom: 4px;
+        }
+        .product-desc {
+            font-size: 12px;
+            color: #777777;
+            text-transform: lowercase;
+        }
+        .product-price { 
+            font-size: 15px; 
+            color: #111111; 
+            font-weight: 700; 
+        }
+
+        /* WhatsApp Order Button */
+        .order-btn {
+            width: 100%;
+            background: #ffffff;
+            color: #111111;
+            border: 1px solid #111111;
+            padding: 10px;
+            margin-top: 15px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            text-transform: lowercase;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .order-btn:hover {
+            background: #111111;
+            color: #ffffff;
+        }
+
+        /* Footer */
+        footer {
+            background: #f9f9f9;
+            padding: 60px 5%;
+            border-top: 1px solid #ececec;
+            text-align: center;
+            font-size: 13px;
+            color: #666666;
+        }
+        footer p {
+            margin-bottom: 10px;
+            text-transform: lowercase;
+        }
+        
+        /* Mobile Optimization */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 42px; letter-spacing: -1.5px; }
+            .grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+            .product-img-box { height: 300px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Announcement Bar -->
+    <div class="top-banner">Free shipping across India on orders above ₹1,999</div>
+
+    <!-- Navigation Header -->
+    <header>
+        <div class="logo" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">kane studio.</div>
+        <ul class="nav-links">
+            <li><a href="#shop">shop drops</a></li>
+            <li><a href="#shop">unisex essentials</a></li>
+            <li><a href="#about">our aesthetic</a></li>
+        </ul>
+        <div class="header-icons">
+            <div class="cart-icon">bag (0)</div>
+        </div>
+    </header>
+
+    <!-- Main Hero Brand Window -->
+    <section class="hero">
+        <h1>DROP 01 // OVERSIZED</h1>
+        <p>Premium Heavyweight Essentials designed by Kaushik & Neha.</p>
+        <button onclick="document.getElementById('shop').scrollIntoView({behavior: 'smooth'})">explore collection</button>
+    </section>
+
+    <!-- Products Shelf -->
+    <section class="products-section" id="shop">
+        <h2 class="section-title">curated drops</h2>
+        <div class="grid">
+            
+            <!-- Item 1 -->
+            <div class="card">
+                <div class="product-img-box">
+                    <span class="tag">heavyweight</span>
+                    <span>[ Kane Hoodie Image ]</span>
+                </div>
+                <div class="product-info">
+                    <div>
+                        <div class="product-title">01. Signature "Kane" Hoodie</div>
+                        <div class="product-desc">450 GSM Oversized Fit Boxy Silhouette</div>
+                    </div>
+                    <div class="product-price">₹2,499</div>
+                </div>
+                <button class="order-btn" onclick="orderViaWhatsApp('01. Signature Kane Hoodie - ₹2,499')">
+                     order via whatsapp
+                </button>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="card">
+                <div class="product-img-box">
+                    <span class="tag">vintage look</span>
+                    <span>[ Cargo Sweatpants Image ]</span>
+                </div>
+                <div class="product-info">
+                    <div>
+                        <div class="product-title">02. Cyber Acid-Wash Cargo</div>
+                        <div class="product-desc">Relaxed utility street pants</div>
+                    </div>
+
